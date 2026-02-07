@@ -1,0 +1,24 @@
+name: CD - Deploy to Prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_sha:
+        description: "Git SHA to deploy"
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy using docker-compose
+        run: |
+          sed -i "s|security-ml-api:.*|security-ml-api:${{ github.event.inputs.image_sha }}|g" docker-compose.prod.yml
+          sed -i "s|security-ml-consumer:.*|security-ml-consumer:${{ github.event.inputs.image_sha }}|g" docker-compose.prod.yml
+
+          docker compose -f docker-compose.prod.yml pull
+          docker compose -f docker-compose.prod.yml up -d
