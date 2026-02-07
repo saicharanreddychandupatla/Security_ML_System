@@ -1,0 +1,24 @@
+# Datasets (never commit raw data)
+data/
+*.csv
+
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.env
+.env.*
+venv/
+.venv/
+
+# Model artifacts (do NOT commit binaries)
+ml/models/*.joblib
+ml/models/*.onnx
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+

@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+# 1️⃣ Set working directory
+WORKDIR /app
+
+# 2️⃣ Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 3️⃣ Copy code
+COPY api ./api
+COPY ml ./ml
+
+# 4️⃣ Expose port
+EXPOSE 8000
+
+# 5️⃣ Run API
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
